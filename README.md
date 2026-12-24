@@ -2,6 +2,12 @@
 
 숨어 있으면 몸이 풍선처럼 부푸는 3~8명 숨바꼭질. 기획은 `SPEC-bbang.md`에 있다.
 
+## 화면
+
+| 대기실 | 숨는 시간 | 라운드 결과 |
+|---|---|---|
+| ![초대 링크로 모인 네 명이 시작을 기다리는 대기실](docs/screenshots/01-lobby.png) | ![술래가 출발하기 전에 숨는 화면](docs/screenshots/02-hide.png) | ![라운드가 끝나고 점수와 순위를 보여주는 화면](docs/screenshots/03-result.png) |
+
 ## 실행
 
 Node.js 24 이상이 필요하다.
