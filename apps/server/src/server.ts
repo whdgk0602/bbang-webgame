@@ -5,7 +5,7 @@ import { extname, resolve, sep } from "node:path";
 import { WebSocketServer } from "ws";
 import type { GameConfig } from "../../../packages/game/src/index.ts";
 import { MAX_MESSAGE_BYTES } from "../../../packages/protocol/src/index.ts";
-import { Hub, type Connection } from "./hub.ts";
+import { Hub, sendTo, type Connection } from "./hub.ts";
 
 const TYPES: Record<string, string> = {
   ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8",
@@ -83,7 +83,10 @@ export async function startServer(o: { port: number; tickMs: number; seed: numbe
       close: (reason) => ws.close(1008, reason),
     };
     ws.on("error", () => {}); // ws가 이유 코드와 함께 스스로 닫는다. 처리기가 없으면 서버가 죽는다.
-    if (!hub.connect(connection)) return connection.close("too many connections");
+    if (!hub.connect(connection)) {
+      sendTo(connection, { type: "error", code: "busy", message: "같은 와이파이에서 너무 많이 접속했어요. 안 쓰는 창을 닫고 다시 들어오세요." });
+      return connection.close("too many connections");
+    }
     alive.add(ws);
     ws.on("pong", () => alive.add(ws));
     ws.on("message", (data) => hub.receive(connection, String(data)));

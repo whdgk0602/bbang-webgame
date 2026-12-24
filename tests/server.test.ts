@@ -94,7 +94,9 @@ test("프록시 뒤에서는 알려준 머리글로 사람을 구분한다", asy
   const from = (ip: string) => client(port, { "cf-connecting-ip": ip });
   const many = await Promise.all(Array.from({ length: 30 }, () => from("1.1.1.1")));
   const closed = async (c: Awaited<ReturnType<typeof client>>) => Promise.race([new Promise((r) => c.ws.once("close", r)), new Promise((r) => setTimeout(() => r("열림"), 200))]);
-  expect(await closed(await from("1.1.1.1"))).toBe(1008);
+  const extra = await from("1.1.1.1"), end = closed(extra);
+  expect((await extra.until((m) => m.type === "error")).code).toBe("busy"); // 프록시가 끊김을 늦게 알려주므로 글로도 알린다
+  expect(await end).toBe(1008);
   expect(await closed(await from("2.2.2.2"))).toBe("열림");
   expect(many[0]!.ws.readyState).toBe(WebSocket.OPEN);
 });
