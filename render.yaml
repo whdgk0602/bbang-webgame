@@ -1,0 +1,15 @@
+# Render 배포 설정. https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: bbang
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: node apps/server/src/main.ts
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: CLIENT_IP_HEADER
+        value: cf-connecting-ip

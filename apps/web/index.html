@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>빵빵 숨바꼭질</title>
+<meta name="description" content="숨어 있으면 몸이 풍선처럼 부풀어요. 들키기 전에 바람을 빼세요! 설치 없이 별명만 정하면 시작.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="빵빵 숨바꼭질에 초대받았어요!">
+<meta property="og:description" content="숨어 있으면 몸이 풍선처럼 부풀어요. 설치 없이 별명만 정하면 시작.">
+<meta property="og:image" content="%ORIGIN%/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!-- og:url은 넣지 않는다. 메신저가 방 번호를 뺀 주소로 바꿔 열 수 있다. -->
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;700&display=swap">
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body data-screen="home">
+<div id="play">
+  <section id="room">
+    <canvas id="cv" role="img" aria-label="위에서 내려다본 집"></canvas>
+    <div id="hud"><output id="time"></output><output id="round"></output><output id="info"></output></div>
+    <div id="blind" hidden><b>당신이 술래! 눈 감고 세는 중</b><output id="count"></output><span>숨는 사람들이 자리를 찾고 있어요</span></div>
+  </section>
+  <section id="side">
+    <form id="home" class="card">
+      <h1>빵빵 숨바꼭질</h1>
+      <p id="home-text">숨어 있으면 몸이 풍선처럼 부풀어요. 들키기 전에 바람을 빼세요.</p>
+      <label for="nickname">별명</label>
+      <input id="nickname" maxlength="20" autocomplete="nickname" placeholder="10자까지" required>
+      <button id="enter">방 만들기</button>
+      <button id="new-room" type="button" class="plain" hidden>새 방 만들기</button>
+      <p class="error" id="home-error" role="alert"></p>
+    </form>
+    <div id="lobby" class="card">
+      <h2 id="lobby-title">대기실</h2>
+      <ul id="members"></ul>
+      <p id="lobby-text"></p>
+      <div class="row"><button id="copy-link" type="button" class="light">초대 링크 복사</button><button id="start" type="button">시작</button></div>
+      <input id="link" readonly aria-label="초대 링크">
+      <p class="error" id="lobby-error" role="alert"></p>
+    </div>
+    <div id="result" class="card">
+      <h2 id="result-title"></h2>
+      <p id="result-text"></p>
+      <ol id="rows"></ol>
+      <ul id="records" aria-label="웃긴 기록"></ul>
+      <div class="row"><button id="copy-result" type="button" class="light">결과 복사</button><button id="rematch" type="button">다시 하기</button></div>
+      <p id="result-note"></p>
+    </div>
+    <div id="closed" class="card">
+      <h2 id="closed-title">연결이 끊겼어요</h2>
+      <p id="closed-text">서버가 켜져 있는지, 같은 와이파이인지 확인하고 다시 들어오세요.</p>
+      <button id="reload" type="button">다시 들어가기</button>
+    </div>
+    <div id="reconnect" role="status" hidden><b>다시 연결하는 중…</b><span>그동안 컴퓨터가 대신 움직여요</span></div>
+    <div id="ctl">
+      <p id="msg" aria-live="polite"></p>
+      <div id="gauge"><div id="fill"></div><span id="gauge-label"></span></div>
+      <p id="keys"><kbd>방향키</kbd> <kbd>WASD</kbd> 이동 <kbd class="wide">스페이스바</kbd> <span id="key-act"></span></p>
+      <div id="pads">
+        <div id="stick" aria-label="이동 조이스틱"><div id="knob"></div></div>
+        <button id="act" type="button"></button>
+      </div>
+      <button id="mute" type="button" class="plain">소리 끄기</button>
+    </div>
+  </section>
+</div>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

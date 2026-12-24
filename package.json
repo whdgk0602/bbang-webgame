@@ -1,0 +1,31 @@
+{
+  "name": "bbang",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "play": "vite build && node apps/server/src/main.ts",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "soak": "node --expose-gc tests/soak.ts",
+    "check": "node scripts/check-online.ts",
+    "og": "node scripts/og.ts",
+    "start": "node apps/server/src/main.ts",
+    "test:e2e": "vite build && playwright test"
+  },
+  "dependencies": {
+    "ws": "8.23.4"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@types/node": "26.6.12",
+    "@types/ws": "8.18.2",
+    "typescript": "7.1.2",
+    "vite": "8.4.5",
+    "vitest": "5.1.2"
+  }
+}
