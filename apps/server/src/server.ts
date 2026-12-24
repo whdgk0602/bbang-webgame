@@ -39,6 +39,12 @@ export async function startServer(o: { port: number; tickMs: number; seed: numbe
       res.writeHead(200, { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" });
       return void res.end(JSON.stringify(stats()));
     }
+    if (url === "/whoami") {
+      // 요청한 본인의 주소 정보만 돌려준다.
+      const headers = Object.fromEntries(Object.entries(req.headers).filter(([k]) => /ip$|^x-forwarded|^forwarded$/.test(k)));
+      res.writeHead(200, { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" });
+      return void res.end(JSON.stringify({ ip: ipOf(req), setting: o.clientIpHeader ?? null, headers }));
+    }
     const file = await loadFile(root, url);
     res.writeHead(file ? 200 : 404, {
       "content-type": file?.type ?? "text/plain; charset=utf-8",

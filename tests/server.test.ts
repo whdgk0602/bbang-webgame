@@ -116,3 +116,9 @@ test("이름에 버전이 든 파일만 오래 저장하게 한다", async () =>
   expect(await at("/")).toBe("no-cache");
   expect(await at("/assets/none.js")).toBe("no-cache");
 });
+test("접속한 본인에게 서버가 본 주소를 알려준다. 점검에 쓴다", async () => {
+  const port = await boot(CONFIG, { clientIpHeader: "cf-connecting-ip" });
+  const r: any = await (await fetch(`http://127.0.0.1:${port}/whoami`, { headers: { "cf-connecting-ip": "1.2.3.4", cookie: "x=1" } })).json();
+  expect(r).toMatchObject({ ip: "1.2.3.4", setting: "cf-connecting-ip", headers: { "cf-connecting-ip": "1.2.3.4" } });
+  expect(JSON.stringify(r)).not.toContain("cookie");
+});
